@@ -1,0 +1,4 @@
+Código do plugin local_scormmedia: GNU General Public License, versão 3 ou posterior.
+Você pode redistribuir e modificar sob os termos da GPL.
+Sem garantia. Texto da licença em https://www.gnu.org/licenses/gpl-3.0.txt
+Bibliotecas de terceiros estão sob MIT; veja LICENCAS.txt.

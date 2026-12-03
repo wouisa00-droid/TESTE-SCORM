@@ -1,0 +1,81 @@
+GERADOR DE SCORM PARA MOODLE — 1.0 BETA
+
+INSTALAÇÃO
+Este ZIP é um plugin local do Moodle. Peça a uma pessoa com acesso de
+administrador para instalar em Administração do site > Plugins > Instalar
+plugins. Se essa opção estiver indisponível, a TI deve extrair a pasta
+scormmedia para a pasta local do Moodle e abrir Administração do site >
+Notificações. O caminho final deve ser local/scormmedia/index.php.
+
+Requisito mínimo declarado: Moodle 4.1, com PHP e extensões exigidos pela
+versão do seu Moodle. A extensão PHP zip também deve estar habilitada.
+Esta versão precisa ser validada no seu Moodle de testes.
+
+ABRIR E USAR
+Entre no Moodle com uma conta de administrador.
+Abra https://SEU-MOODLE/local/scormmedia/index.php.
+O link também aparece em Administração do site > Plugins > Plugins locais.
+Preencha o título, escolha o arquivo e as cores e prepare a prévia.
+Para PowerPoint, percorra a prévia antes de clicar em Gerar e baixar ZIP.
+Para áudio/vídeo, a reprodução fica disponível dentro do pacote gerado.
+Após o download, abra um curso, ative a edição e adicione a atividade
+Pacote SCORM. Envie o ZIP da aula inteiro, sem descompactar.
+
+SUAS PENDÊNCIAS
+1. Instalar o plugin em um Moodle de testes com ajuda do administrador.
+2. Para trocar a identidade visual já incluída, substitua logo.png e
+   icone.png em local/scormmedia/assets/.
+3. Pedir à TI que confirme upload_max_filesize = 128M e
+   post_max_size = 128M. O limite do arquivo original continua sendo 50 MB.
+   Confira também limites do servidor web/proxy e o tempo de execução.
+4. Testar um PowerPoint e um vídeo, abrir os ZIPs gerados em um curso,
+   conferir avanço/volta, retomada e conclusão.
+
+COMO FUNCIONA
+PowerPoints são aceitos como .ppt e .pptx. A biblioteca Web-PPT incluída
+prepara imagens no navegador. Fontes, gráficos e elementos complexos podem
+variar. Animações, links internos e vídeos dos slides viram conteúdo estático.
+Não há chamadas a APIs externas nem carregamento de bibliotecas externas.
+O original e as imagens são enviados ao Moodle. O PHP valida as imagens,
+cria a pasta temporária isolada, reconstrói o player e o manifesto, inclui
+o original e gera o ZIP com o compactador do Moodle.
+Áudio e vídeo são incluídos diretamente, sem transcodificação.
+MP4, WebM, OGV, MP3, OGG e WAV dependem dos codecs do navegador.
+
+LIMITES
+Original de até 50 MB. Apresentações de 1 a 200 slides.
+Imagens preparadas de até 64 MB no total. Se esse total for excedido,
+divida a apresentação. O POST também inclui o original e fica abaixo de
+128 MB com esses limites.
+O código solicita 512 MB de memória e 300 segundos, sujeitos ao servidor.
+O ZIP é baixado sem ser guardado permanentemente pelo plugin.
+A pasta temporária é removida em finally, catch e shutdown. Uma interrupção
+forçada do sistema operacional pode impedir callbacks PHP, então a limpeza
+normal do diretório temporário do Moodle deve continuar funcionando.
+
+PERMISSÃO
+Por padrão, exige moodle/site:config. Para alterar a permissão, edite a
+mesma chamada require_capability em index.php e download.php.
+Mantenha acesso restrito a pessoas autorizadas a publicar conteúdo.
+
+PROGRESSO
+Slides: conclusão ao carregar o último slide e retomada do último slide.
+Mídias: conclusão no evento de fim de reprodução e salvamento periódico
+da posição. O acompanhamento depende da configuração da atividade SCORM.
+Os botões são usados nas apresentações, e as mídias usam controles nativos.
+
+ARQUIVOS
+index.php — interface e acesso.
+download.php — upload, validação, empacotamento e limpeza.
+app.js / app.css — interface e conversão no navegador.
+templates/ — player, estilos e API SCORM 1.2.
+assets/ — identidade visual opcional.
+LICENCAS.txt — licenças MIT das bibliotecas incluídas.
+
+O plugin não cria tabelas próprias no banco de dados.
+Não foi instalado no Didactik nesta entrega. A TI pode restringir plugins.
+
+MANUTENÇÃO PARA DESENVOLVEDORES
+O código legível da interface está em src/main.js. Para recompilar, use
+npm install e npm run build nessa pasta. A instalação no Moodle usa app.js
+já incluído e dispensa Node, npm e acesso externo.

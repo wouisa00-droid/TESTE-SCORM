@@ -1,0 +1,2 @@
+Logo Konecta e ícone de documento fornecidos no projeto. Para trocar a
+identidade visual, substitua logo.png e icone.png por arquivos PNG.
